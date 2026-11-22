@@ -36,7 +36,7 @@ export const profile = {
   ] satisfies Link[],
 };
 
-export const researchHtml = `My research interests broadly lie in discovering scientific clues for foundation models: how data, architectures, and training methods shape their behavior. I probe these questions across mathematical reasoning, new knowledge acquisition, vision and robotics.`;
+export const researchHtml = `I am pretraining world model at AMI Labs and trying to figure out continual learning at school.`;
 
 export const news: NewsItem[] = [
   {
