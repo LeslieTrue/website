@@ -40,6 +40,10 @@ export const researchHtml = `I am pretraining world model at AMI Labs and trying
 
 export const news: NewsItem[] = [
   {
+    date: "Dec 2026",
+    html: `New blog online: <a href="/blogs/connection/">Connection as a Byproduct</a> (in Chinese).`,
+  },
+  {
     date: "Nov 2026",
     html: `<a href="/blogs/scaling/">New blog online!</a>`,
   },

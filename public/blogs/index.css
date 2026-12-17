@@ -23,6 +23,8 @@
 }
 .post-card__image { display: block; border-radius: 12px; overflow: hidden; margin-top: 4px; }
 .post-card__image img { display: block; width: 100%; height: auto; }
+.post-card__image--paper { border: 1px solid var(--line); }
+.post-card + .post-card { margin-top: 36px; }
 .post-card__date { color: var(--muted); font-size: .75rem; line-height: 1.6; margin-bottom: 10px; }
 .post-card__date span { white-space: nowrap; }
 .post-card h2, .older-post h2 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.35; }

@@ -1,0 +1,90 @@
+/*
+ * A quiet essay: the handwritten cover is the title. Two widths only: the text column
+ * (680px, shared by the 3:2 garden photo) and 800px for the cover and the wide lake
+ * photo, which keeps both photos about the same height.
+ */
+.hero {
+  max-width: calc(800px + 2 * var(--gutter));
+  padding-bottom: 1.5rem;
+}
+
+.cover-title {
+  max-width: 800px;
+  margin: 0 auto 1.6rem;
+}
+
+.cover-title img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  /* the cream paper barely differs from the page, so a soft lift gives it an edge */
+  box-shadow: 0 1px 2px rgb(60 50 30 / 6%), 0 10px 30px rgb(60 50 30 / 7%);
+}
+
+.essay {
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  overflow-wrap: break-word;
+  text-autospace: normal; /* a hair of space between Chinese and Latin where supported */
+}
+
+.essay p {
+  margin-bottom: 1.3rem;
+}
+
+.essay__preface {
+  color: var(--muted);
+}
+
+.scene-break {
+  margin: 3rem 0;
+  border: 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.scene-break::before {
+  content: "·  ·  ·";
+  white-space: pre;
+  color: var(--muted);
+  font-size: 1.25rem;
+  letter-spacing: 0.35em;
+}
+
+.photo {
+  margin: 2.5rem 0 2.75rem;
+}
+
+.photo--wide {
+  width: min(800px, 100vw - 2 * var(--gutter));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.hover-note:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .cover-title {
+    margin-bottom: 1.25rem;
+  }
+
+  .cover-title img {
+    border-radius: 8px;
+  }
+
+  .photo {
+    margin-block: 2rem 2.25rem;
+  }
+}
