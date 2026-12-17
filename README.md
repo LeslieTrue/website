@@ -18,13 +18,17 @@ npm run preview
 
 Static subpages and public assets live under `public/` so their deployed URLs stay stable.
 
-### Scaling blog counters
+### Blog counters
 
-The English and Chinese articles use the same `public/blogs/scaling/engagement.js`
-endpoint and storage keys. Views are deduplicated for 30 minutes per browser;
-likes use a persistent random browser ID. No sign-in is required. Clearing browser
-storage or changing devices can count again; these are anonymous engagement counts,
-not verified unique people. Counts start from the feature's launch.
+Posts show anonymous views and likes through the shared `public/blogs/engagement.js`.
+A post opts in with a `data-article-stats` block whose `data-article` names its counter
+route (`/api/counts/<article>`). The scaling article predates this: it has no
+`data-article`, keeps the bare `/api/counts` route and the `scaling-engagement-v1:`
+storage keys, and its English and Chinese pages share one count. Any other article keeps
+its row hidden until its route answers with its own name, so a page can ship before its
+backend route is deployed. Views are deduplicated for 30 minutes per browser; likes use a
+persistent random browser ID. No sign-in is required. Clearing browser storage or changing
+devices can count again; these are anonymous engagement counts, not verified unique people.
 
 The persistent D1 backend is managed through Sites:
 - Project: `appgprj_6aed6c2be8f08191a83b9c5db3761cf4`
@@ -33,6 +37,6 @@ The persistent D1 backend is managed through Sites:
 - The backend's `.openai/hosting.json` retains its identity; reuse it for updates.
 
 Backend tests must use the local D1 preview, not the production counter. For frontend
-QA, replace the endpoint only in the built `dist/blogs/scaling/engagement.js` with
+QA, replace the endpoint only in the built `dist/blogs/engagement.js` with
 `http://127.0.0.1:8787/api/counts`, then rebuild before deployment. Backend migration
 and publishing follow the Sites skill; GitHub Pages continues to host the blog.
