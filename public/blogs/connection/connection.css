@@ -1,7 +1,7 @@
 /*
  * A quiet essay: the handwritten cover is the title. Two widths only: the text column
- * (680px, shared by the 3:2 garden photo) and 800px for the cover and the wide lake
- * photo, which keeps both photos about the same height.
+ * (680px, shared by the 3:2 garden photo) and 800px for the cover and the wide flower
+ * and lake photos.
  */
 .hero {
   max-width: calc(800px + 2 * var(--gutter));
@@ -68,6 +68,12 @@
   height: auto;
   border-radius: 6px;
   background: var(--panel);
+}
+
+.photo figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .hover-note:focus-visible {
