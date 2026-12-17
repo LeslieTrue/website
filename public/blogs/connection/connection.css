@@ -1,11 +1,6 @@
-/*
- * A quiet essay: the handwritten cover is the title. Two widths only: the text column
- * (680px, shared by the 3:2 garden photo) and 800px for the cover and the wide flower
- * and lake photos.
- */
 .hero {
   max-width: calc(800px + 2 * var(--gutter));
-  padding-bottom: 1.5rem;
+  padding-block: clamp(1.75rem, 5vh, 3.5rem) 2rem;
 }
 
 .cover-title {
@@ -52,28 +47,46 @@
   letter-spacing: 0.35em;
 }
 
-.photo {
-  margin: 2.5rem 0 2.75rem;
+.opening-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 14px);
+  margin-top: 1.5rem;
 }
 
-.photo--wide {
-  width: min(800px, 100vw - 2 * var(--gutter));
-  margin-left: 50%;
-  transform: translateX(-50%);
+.photo {
+  margin: 0;
+}
+
+.photo a {
+  display: block;
+  cursor: zoom-in;
 }
 
 .photo img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 5px;
   background: var(--panel);
 }
 
 .photo figcaption {
-  margin-top: 0.5rem;
-  text-align: center;
+  margin-top: 0.4rem;
+  font-size: clamp(0.6875rem, 2.9vw, 0.8125rem);
   font-variant-numeric: tabular-nums;
+}
+
+.opening-photos:focus-within {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening-photos {
+    opacity: var(--visibility, 1);
+  }
 }
 
 .hover-note:focus-visible {
@@ -90,7 +103,7 @@
     border-radius: 8px;
   }
 
-  .photo {
-    margin-block: 2rem 2.25rem;
+  .photo img {
+    aspect-ratio: 1;
   }
 }
